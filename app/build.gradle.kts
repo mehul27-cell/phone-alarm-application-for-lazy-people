@@ -26,5 +26,5 @@ val model = file("src/main/assets/efficientnet_lite0.tflite")
 if (!model.exists()) {
     model.parentFile.mkdirs()
     val url = "https://storage.googleapis.com/mediapipe-models/image_classifier/efficientnet_lite0/float32/1/efficientnet_lite0.tflite"
-    java.net.URI(url).toURL().openStream().use { i -> model.outputStream().use { i.copyTo(it) } }
+    URI(url).toURL().openStream().use { i -> model.outputStream().use { i.copyTo(it) } }
 }
